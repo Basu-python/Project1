@@ -145,7 +145,7 @@ ws.row_dimensions[2].height = 14
 
 row = 4
 
-# SECTION 1 – Paid Subscription Summary
+#  – Paid Subscription Summary
 
 row = write_section_header(ws, row, "SECTION 1 – Paid Subscription Summary", span=3)
 row = write_note(ws, row, "Overall count of students who have or have not paid for a subscription.")
@@ -172,7 +172,7 @@ for i, (_, r) in enumerate(paid_false.iterrows(), 1):
     row += 1
 row += 1
 
-# SECTION 2 – Burnout Risk Level = Low
+#   Burnout Risk Level = Low
 
 row = write_section_header(ws, row, f"SECTION 2 – Burnout Risk Level = LOW  ({len(burnout_low)} students)", span=4)
 row = write_note(ws, row, "All students with Burnout_Risk_Level = 'Low', with their Student ID, Major, and Weekly GenAI Hours.")
@@ -182,7 +182,7 @@ for i, (_, r) in enumerate(burnout_low.iterrows(), 1):
     row += 1
 row += 1
 
-# SECTION 3 – Primary Use Case Breakdown
+#  – Primary Use Case Breakdown
 
 row = write_section_header(ws, row, "SECTION 3 – Primary Use Case Breakdown", span=3)
 row = write_note(ws, row, "Count per use-case type, followed by the full student list for each type.")
@@ -223,9 +223,8 @@ for skill_val in pes_summary["Skill_Level"]:
         row += 1
     row += 1
 
-# ─────────────────────────────────────────
-# 5. COLUMN WIDTHS & FREEZE
-# ─────────────────────────────────────────
+
+
 set_col_width(ws, 1, 6)
 set_col_width(ws, 2, 14)
 set_col_width(ws, 3, 36)
@@ -233,8 +232,5 @@ set_col_width(ws, 4, 22)
 set_col_width(ws, 5, 14)
 ws.freeze_panes = "A4"
 
-# ─────────────────────────────────────────
-# 6. SAVE
-# ─────────────────────────────────────────
 wb.save(FILE_PATH)
 print(f"\n Done! 'Analysis' sheet written to: {FILE_PATH}")
